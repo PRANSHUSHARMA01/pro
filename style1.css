@@ -1,0 +1,65 @@
+:root {
+            --gold: #C5A059;
+            --dark: #1a1a1a;
+            --cream: #f3f2ed;
+        }
+
+        body {
+            background-color: var(--cream);
+            color: var(--dark);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            /* Cursor style removed to restore default pointer */
+        }
+
+        /* Typography Overrides */
+        .serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Smooth Scroll Setup */
+        html {
+            scroll-behavior: auto; /* Let GSAP handle smoothness if needed, or stick to native */
+        }
+
+        /* Loader */
+        .loader-overlay {
+            position: fixed;
+            inset: 0;
+            background: #fff;
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-reveal {
+            clip-path: inset(0 100% 0 0); /* Used for GSAP animation */
+        }
+
+        /* Text Selection Color */
+        ::selection {
+            background: var(--gold);
+            color: white;
+        }
+
+        /* Button Styling */
+        .btn-luxury {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+        .btn-luxury::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 0; height: 100%;
+            background-color: var(--dark);
+            transition: all 0.5s ease;
+            z-index: -1;
+        }
+        .btn-luxury:hover {
+            color: white;
+        }
+        .btn-luxury:hover::before {
+            width: 100%;
+        }
